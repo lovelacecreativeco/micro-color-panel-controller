@@ -1,0 +1,828 @@
+{
+ "version": 1,
+ "name": "Lightroom default",
+ "layers": [
+  {
+   "id": "base",
+   "name": "Base",
+   "speed": 1.0,
+   "controls": {
+    "Y_LIFT": {
+     "type": "param",
+     "param": "Blacks"
+    },
+    "Y_GAMMA": {
+     "type": "param",
+     "param": "Exposure"
+    },
+    "Y_GAIN": {
+     "type": "param",
+     "param": "Whites"
+    },
+    "CONTRAST": {
+     "type": "param",
+     "param": "Contrast"
+    },
+    "PIVOT": {
+     "type": "param",
+     "param": "Texture"
+    },
+    "MID_DETAIL": {
+     "type": "param",
+     "param": "Clarity"
+    },
+    "COLOR_BOOST": {
+     "type": "param",
+     "param": "Vibrance"
+    },
+    "SHADOWS": {
+     "type": "param",
+     "param": "Shadows"
+    },
+    "HIGHLIGHTS": {
+     "type": "param",
+     "param": "Highlights"
+    },
+    "SATURATION": {
+     "type": "param",
+     "param": "Saturation"
+    },
+    "HUE": {
+     "type": "param",
+     "param": "Temperature"
+    },
+    "LUM_MIX": {
+     "type": "param",
+     "param": "Tint"
+    },
+    "Y_LIFT_PUSH": {
+     "type": "reset_knob"
+    },
+    "Y_GAMMA_PUSH": {
+     "type": "reset_knob"
+    },
+    "Y_GAIN_PUSH": {
+     "type": "reset_knob"
+    },
+    "CONTRAST_PUSH": {
+     "type": "reset_knob"
+    },
+    "PIVOT_PUSH": {
+     "type": "reset_knob"
+    },
+    "MID_DETAIL_PUSH": {
+     "type": "reset_knob"
+    },
+    "COLOR_BOOST_PUSH": {
+     "type": "reset_knob"
+    },
+    "SHADOWS_PUSH": {
+     "type": "reset_knob"
+    },
+    "HIGHLIGHTS_PUSH": {
+     "type": "reset_knob"
+    },
+    "SATURATION_PUSH": {
+     "type": "reset_knob"
+    },
+    "HUE_PUSH": {
+     "type": "reset_knob"
+    },
+    "LUM_MIX_PUSH": {
+     "type": "reset_knob"
+    },
+    "LEFT_BALL": {
+     "type": "wheel",
+     "wheel": "shadow"
+    },
+    "CENTER_BALL": {
+     "type": "wheel",
+     "wheel": "midtone"
+    },
+    "RIGHT_BALL": {
+     "type": "wheel",
+     "wheel": "highlight"
+    },
+    "LEFT_RING": {
+     "type": "param",
+     "param": "ColorGradeShadowLum"
+    },
+    "CENTER_RING": {
+     "type": "param",
+     "param": "ColorGradeMidtoneLum"
+    },
+    "RIGHT_RING": {
+     "type": "param",
+     "param": "ColorGradeHighlightLum"
+    },
+    "RESET_LIFT": {
+     "type": "reset",
+     "params": [
+      "SplitToningShadowHue",
+      "SplitToningShadowSaturation",
+      "ColorGradeShadowLum"
+     ]
+    },
+    "RESET_GAMMA": {
+     "type": "reset",
+     "params": [
+      "ColorGradeMidtoneHue",
+      "ColorGradeMidtoneSat",
+      "ColorGradeMidtoneLum"
+     ]
+    },
+    "RESET_GAIN": {
+     "type": "reset",
+     "params": [
+      "SplitToningHighlightHue",
+      "SplitToningHighlightSaturation",
+      "ColorGradeHighlightLum"
+     ]
+    },
+    "AUTO_COLOR": {
+     "type": "action",
+     "action": "auto_tone"
+    },
+    "OFFSET": {
+     "type": "layer",
+     "layer": "offset",
+     "mode": "toggle"
+    },
+    "COPY": {
+     "type": "action",
+     "action": "copy_settings"
+    },
+    "PASTE": {
+     "type": "action",
+     "action": "paste_settings"
+    },
+    "UNDO": {
+     "type": "action",
+     "action": "undo"
+    },
+    "REDO": {
+     "type": "action",
+     "action": "redo"
+    },
+    "DELETE": {
+     "type": "action",
+     "action": "reject"
+    },
+    "RESET": {
+     "type": "action",
+     "action": "reset_all"
+    },
+    "BYPASS": {
+     "type": "action",
+     "action": "before_after"
+    },
+    "DISABLE": {
+     "type": "action",
+     "action": "toggle_grading"
+    },
+    "USER": {
+     "type": "layer",
+     "layer": "mixer_sat",
+     "mode": "toggle"
+    },
+    "LOOP": {
+     "type": "layer",
+     "layer": "mask",
+     "mode": "toggle"
+    },
+    "SHIFT_UP": {
+     "type": "layer",
+     "layer": "shift_up",
+     "mode": "hold"
+    },
+    "SHIFT_DOWN": {
+     "type": "layer",
+     "layer": "shift_down",
+     "mode": "hold"
+    },
+    "PLAY_STILL": {
+     "type": "action",
+     "action": "before_after_split"
+    },
+    "WIPE_STILL": {
+     "type": "action",
+     "action": "before_after_vertical"
+    },
+    "GRAB_STILL": {
+     "type": "action",
+     "action": "snapshot"
+    },
+    "H_LITE": {
+     "type": "action",
+     "action": "clipping"
+    },
+    "VIEWER": {
+     "type": "action",
+     "action": "fullscreen"
+    },
+    "CURSOR": {
+     "type": "action",
+     "action": "crop_tool"
+    },
+    "SELECT": {
+     "type": "action",
+     "action": "zoom_toggle"
+    },
+    "ADD_NODE": {
+     "type": "action",
+     "action": "mask_subject"
+    },
+    "ADD_WINDOW": {
+     "type": "action",
+     "action": "mask_radial"
+    },
+    "ADD_KEYFRM": {
+     "type": "action",
+     "action": "virtual_copy"
+    },
+    "PREV_STILL": {
+     "type": "action",
+     "action": "rating_down"
+    },
+    "NEXT_STILL": {
+     "type": "action",
+     "action": "rating_up"
+    },
+    "PREV_KEYFRM": {
+     "type": "action",
+     "action": "reject"
+    },
+    "NEXT_KEYFRM": {
+     "type": "action",
+     "action": "pick"
+    },
+    "PREV_NODE": {
+     "type": "action",
+     "action": "mask_previous"
+    },
+    "NEXT_NODE": {
+     "type": "action",
+     "action": "mask_next"
+    },
+    "PREV_FRAME": {
+     "type": "action",
+     "action": "zoom_out"
+    },
+    "NEXT_FRAME": {
+     "type": "action",
+     "action": "zoom_in"
+    },
+    "PREV_CLIP": {
+     "type": "action",
+     "action": "rotate_left"
+    },
+    "NEXT_CLIP": {
+     "type": "action",
+     "action": "rotate_right"
+    },
+    "PLAY_REVERSE": {
+     "type": "action",
+     "action": "previous_photo"
+    },
+    "PLAY_FORWARD": {
+     "type": "action",
+     "action": "next_photo"
+    },
+    "STOP": {
+     "type": "action",
+     "action": "grid"
+    }
+   }
+  },
+  {
+   "id": "shift_up",
+   "name": "Shift Up",
+   "speed": 1.0,
+   "controls": {
+    "PIVOT": {
+     "type": "param",
+     "param": "Dehaze"
+    },
+    "MID_DETAIL": {
+     "type": "param",
+     "param": "Sharpness"
+    },
+    "COLOR_BOOST": {
+     "type": "param",
+     "param": "LuminanceSmoothing"
+    },
+    "SHADOWS": {
+     "type": "param",
+     "param": "ParametricShadows"
+    },
+    "HIGHLIGHTS": {
+     "type": "param",
+     "param": "ParametricHighlights"
+    },
+    "SATURATION": {
+     "type": "param",
+     "param": "PostCropVignetteAmount"
+    },
+    "HUE": {
+     "type": "param",
+     "param": "GrainAmount"
+    },
+    "LUM_MIX": {
+     "type": "param",
+     "param": "straightenAngle",
+     "speed": 0.3
+    },
+    "Y_LIFT": {
+     "type": "param",
+     "param": "ParametricDarks"
+    },
+    "Y_GAMMA": {
+     "type": "param",
+     "param": "ParametricLights"
+    },
+    "Y_GAIN": {
+     "type": "param",
+     "param": "ColorGradeBlending"
+    },
+    "CONTRAST": {
+     "type": "param",
+     "param": "SplitToningBalance"
+    },
+    "RESET_LIFT": {
+     "type": "reset",
+     "params": [
+      "SplitToningShadowHue",
+      "SplitToningShadowSaturation"
+     ]
+    },
+    "RESET_GAMMA": {
+     "type": "reset",
+     "params": [
+      "ColorGradeMidtoneHue",
+      "ColorGradeMidtoneSat"
+     ]
+    },
+    "RESET_GAIN": {
+     "type": "reset",
+     "params": [
+      "SplitToningHighlightHue",
+      "SplitToningHighlightSaturation"
+     ]
+    },
+    "AUTO_COLOR": {
+     "type": "action",
+     "action": "auto_wb"
+    },
+    "RESET": {
+     "type": "action",
+     "action": "reset_crop"
+    },
+    "DELETE": {
+     "type": "action",
+     "action": "mask_delete"
+    },
+    "DISABLE": {
+     "type": "action",
+     "action": "toggle_masks"
+    },
+    "ADD_NODE": {
+     "type": "action",
+     "action": "mask_sky"
+    },
+    "ADD_WINDOW": {
+     "type": "action",
+     "action": "mask_linear"
+    },
+    "ADD_KEYFRM": {
+     "type": "action",
+     "action": "mask_brush"
+    },
+    "PREV_CLIP": {
+     "type": "action",
+     "action": "label_red"
+    },
+    "NEXT_CLIP": {
+     "type": "action",
+     "action": "label_green"
+    },
+    "CURSOR": {
+     "type": "action",
+     "action": "heal_tool"
+    },
+    "STOP": {
+     "type": "action",
+     "action": "develop"
+    },
+    "H_LITE": {
+     "type": "action",
+     "action": "mask_overlay"
+    }
+   }
+  },
+  {
+   "id": "shift_down",
+   "name": "Shift Down (fine)",
+   "speed": 0.2,
+   "controls": {
+    "RESET_LIFT": {
+     "type": "reset",
+     "params": [
+      "ColorGradeShadowLum"
+     ]
+    },
+    "RESET_GAMMA": {
+     "type": "reset",
+     "params": [
+      "ColorGradeMidtoneLum"
+     ]
+    },
+    "RESET_GAIN": {
+     "type": "reset",
+     "params": [
+      "ColorGradeHighlightLum"
+     ]
+    },
+    "AUTO_COLOR": {
+     "type": "action",
+     "action": "edit_in_photoshop"
+    },
+    "RESET": {
+     "type": "action",
+     "action": "reset_masks"
+    },
+    "DELETE": {
+     "type": "action",
+     "action": "unflag"
+    },
+    "STOP": {
+     "type": "action",
+     "action": "loupe"
+    },
+    "ADD_NODE": {
+     "type": "action",
+     "action": "mask_background"
+    },
+    "ADD_WINDOW": {
+     "type": "action",
+     "action": "mask_luminance"
+    },
+    "ADD_KEYFRM": {
+     "type": "action",
+     "action": "mask_color"
+    }
+   }
+  },
+  {
+   "id": "offset",
+   "name": "Offset",
+   "speed": 1.0,
+   "controls": {
+    "LEFT_BALL": {
+     "type": "none"
+    },
+    "CENTER_BALL": {
+     "type": "none"
+    },
+    "RIGHT_BALL": {
+     "type": "wheel",
+     "wheel": "global"
+    },
+    "LEFT_RING": {
+     "type": "param",
+     "param": "Temperature"
+    },
+    "CENTER_RING": {
+     "type": "param",
+     "param": "Tint"
+    },
+    "RIGHT_RING": {
+     "type": "param",
+     "param": "Exposure",
+     "speed": 0.5
+    },
+    "RESET_LIFT": {
+     "type": "reset",
+     "params": [
+      "Temperature"
+     ]
+    },
+    "RESET_GAMMA": {
+     "type": "reset",
+     "params": [
+      "Tint"
+     ]
+    },
+    "RESET_GAIN": {
+     "type": "reset",
+     "params": [
+      "ColorGradeGlobalHue",
+      "ColorGradeGlobalSat",
+      "ColorGradeGlobalLum",
+      "Exposure"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mixer_hue",
+   "name": "Mixer: Hue",
+   "speed": 1.0,
+   "controls": {
+    "Y_LIFT": {
+     "type": "param",
+     "param": "HueAdjustmentRed"
+    },
+    "Y_GAMMA": {
+     "type": "param",
+     "param": "HueAdjustmentOrange"
+    },
+    "Y_GAIN": {
+     "type": "param",
+     "param": "HueAdjustmentYellow"
+    },
+    "CONTRAST": {
+     "type": "param",
+     "param": "HueAdjustmentGreen"
+    },
+    "PIVOT": {
+     "type": "param",
+     "param": "HueAdjustmentAqua"
+    },
+    "MID_DETAIL": {
+     "type": "param",
+     "param": "HueAdjustmentBlue"
+    },
+    "COLOR_BOOST": {
+     "type": "param",
+     "param": "HueAdjustmentPurple"
+    },
+    "SHADOWS": {
+     "type": "param",
+     "param": "HueAdjustmentMagenta"
+    },
+    "HIGHLIGHTS": {
+     "type": "none"
+    },
+    "SATURATION": {
+     "type": "none"
+    },
+    "HUE": {
+     "type": "none"
+    },
+    "LUM_MIX": {
+     "type": "none"
+    },
+    "USER": {
+     "type": "layer",
+     "layer": "mixer_hue",
+     "mode": "toggle"
+    },
+    "PLAY_STILL": {
+     "type": "layer",
+     "layer": "mixer_hue",
+     "mode": "toggle"
+    },
+    "WIPE_STILL": {
+     "type": "layer",
+     "layer": "mixer_sat",
+     "mode": "toggle"
+    },
+    "GRAB_STILL": {
+     "type": "layer",
+     "layer": "mixer_lum",
+     "mode": "toggle"
+    },
+    "DISABLE": {
+     "type": "action",
+     "action": "toggle_mixer"
+    }
+   }
+  },
+  {
+   "id": "mixer_sat",
+   "name": "Mixer: Saturation",
+   "speed": 1.0,
+   "controls": {
+    "Y_LIFT": {
+     "type": "param",
+     "param": "SaturationAdjustmentRed"
+    },
+    "Y_GAMMA": {
+     "type": "param",
+     "param": "SaturationAdjustmentOrange"
+    },
+    "Y_GAIN": {
+     "type": "param",
+     "param": "SaturationAdjustmentYellow"
+    },
+    "CONTRAST": {
+     "type": "param",
+     "param": "SaturationAdjustmentGreen"
+    },
+    "PIVOT": {
+     "type": "param",
+     "param": "SaturationAdjustmentAqua"
+    },
+    "MID_DETAIL": {
+     "type": "param",
+     "param": "SaturationAdjustmentBlue"
+    },
+    "COLOR_BOOST": {
+     "type": "param",
+     "param": "SaturationAdjustmentPurple"
+    },
+    "SHADOWS": {
+     "type": "param",
+     "param": "SaturationAdjustmentMagenta"
+    },
+    "HIGHLIGHTS": {
+     "type": "none"
+    },
+    "SATURATION": {
+     "type": "none"
+    },
+    "HUE": {
+     "type": "none"
+    },
+    "LUM_MIX": {
+     "type": "none"
+    },
+    "USER": {
+     "type": "layer",
+     "layer": "mixer_sat",
+     "mode": "toggle"
+    },
+    "PLAY_STILL": {
+     "type": "layer",
+     "layer": "mixer_hue",
+     "mode": "toggle"
+    },
+    "WIPE_STILL": {
+     "type": "layer",
+     "layer": "mixer_sat",
+     "mode": "toggle"
+    },
+    "GRAB_STILL": {
+     "type": "layer",
+     "layer": "mixer_lum",
+     "mode": "toggle"
+    },
+    "DISABLE": {
+     "type": "action",
+     "action": "toggle_mixer"
+    }
+   }
+  },
+  {
+   "id": "mixer_lum",
+   "name": "Mixer: Luminance",
+   "speed": 1.0,
+   "controls": {
+    "Y_LIFT": {
+     "type": "param",
+     "param": "LuminanceAdjustmentRed"
+    },
+    "Y_GAMMA": {
+     "type": "param",
+     "param": "LuminanceAdjustmentOrange"
+    },
+    "Y_GAIN": {
+     "type": "param",
+     "param": "LuminanceAdjustmentYellow"
+    },
+    "CONTRAST": {
+     "type": "param",
+     "param": "LuminanceAdjustmentGreen"
+    },
+    "PIVOT": {
+     "type": "param",
+     "param": "LuminanceAdjustmentAqua"
+    },
+    "MID_DETAIL": {
+     "type": "param",
+     "param": "LuminanceAdjustmentBlue"
+    },
+    "COLOR_BOOST": {
+     "type": "param",
+     "param": "LuminanceAdjustmentPurple"
+    },
+    "SHADOWS": {
+     "type": "param",
+     "param": "LuminanceAdjustmentMagenta"
+    },
+    "HIGHLIGHTS": {
+     "type": "none"
+    },
+    "SATURATION": {
+     "type": "none"
+    },
+    "HUE": {
+     "type": "none"
+    },
+    "LUM_MIX": {
+     "type": "none"
+    },
+    "USER": {
+     "type": "layer",
+     "layer": "mixer_lum",
+     "mode": "toggle"
+    },
+    "PLAY_STILL": {
+     "type": "layer",
+     "layer": "mixer_hue",
+     "mode": "toggle"
+    },
+    "WIPE_STILL": {
+     "type": "layer",
+     "layer": "mixer_sat",
+     "mode": "toggle"
+    },
+    "GRAB_STILL": {
+     "type": "layer",
+     "layer": "mixer_lum",
+     "mode": "toggle"
+    },
+    "DISABLE": {
+     "type": "action",
+     "action": "toggle_mixer"
+    }
+   }
+  },
+  {
+   "id": "mask",
+   "name": "Selected mask",
+   "speed": 1.0,
+   "controls": {
+    "Y_LIFT": {
+     "type": "param",
+     "param": "local_Blacks"
+    },
+    "Y_GAMMA": {
+     "type": "param",
+     "param": "local_Exposure"
+    },
+    "Y_GAIN": {
+     "type": "param",
+     "param": "local_Whites"
+    },
+    "CONTRAST": {
+     "type": "param",
+     "param": "local_Contrast"
+    },
+    "PIVOT": {
+     "type": "param",
+     "param": "local_Texture"
+    },
+    "MID_DETAIL": {
+     "type": "param",
+     "param": "local_Clarity"
+    },
+    "COLOR_BOOST": {
+     "type": "param",
+     "param": "local_Dehaze"
+    },
+    "SHADOWS": {
+     "type": "param",
+     "param": "local_Shadows"
+    },
+    "HIGHLIGHTS": {
+     "type": "param",
+     "param": "local_Highlights"
+    },
+    "SATURATION": {
+     "type": "param",
+     "param": "local_Saturation"
+    },
+    "HUE": {
+     "type": "param",
+     "param": "local_Temperature"
+    },
+    "LUM_MIX": {
+     "type": "param",
+     "param": "local_Tint"
+    },
+    "DISABLE": {
+     "type": "action",
+     "action": "toggle_masks"
+    },
+    "DELETE": {
+     "type": "action",
+     "action": "mask_delete"
+    },
+    "H_LITE": {
+     "type": "action",
+     "action": "mask_overlay"
+    },
+    "BYPASS": {
+     "type": "action",
+     "action": "mask_invert"
+    },
+    "RIGHT_RING": {
+     "type": "param",
+     "param": "local_Exposure",
+     "speed": 0.5
+    }
+   }
+  }
+ ]
+}

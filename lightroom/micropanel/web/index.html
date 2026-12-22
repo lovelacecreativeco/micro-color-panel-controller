@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro Panel layout</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Micro Panel <span>for Lightroom</span></h1>
+  <label class="pick">Layout <select id="layouts"></select></label>
+  <details class="menu" id="menu">
+    <summary>Manage</summary>
+    <div>
+      <button data-do="rename">Rename…</button>
+      <button data-do="duplicate">Duplicate</button>
+      <button data-do="factory">Add factory layout</button>
+      <button data-do="import">Import…</button>
+      <button data-do="export">Export</button>
+      <button data-do="delete" class="danger">Delete layout…</button>
+    </div>
+  </details>
+  <div class="gap"></div>
+  <button id="undo" title="Ctrl+Z" disabled>Undo</button>
+  <button id="redo" title="Ctrl+Y" disabled>Redo</button>
+  <button id="settings-open">Settings</button>
+</header>
+
+<p id="banner" role="alert" hidden></p>
+
+<main>
+  <section class="stage" aria-label="Panel">
+    <div class="status" aria-live="polite">
+      <span id="st-panel" class="dot"></span>
+      <span id="st-lr" class="dot"></span>
+    </div>
+    <nav id="layers" aria-label="Layers"></nav>
+    <div id="panel"></div>
+    <div class="under">
+      <label><input type="checkbox" id="follow" checked> Select controls by touching the panel</label>
+      <label><input type="checkbox" id="try"> Operate with the mouse (scroll knobs and rings, drag balls, click keys)</label>
+    </div>
+  </section>
+  <aside id="inspector" aria-label="Assignment"></aside>
+</main>
+
+<dialog id="settings"><form method="dialog"></form></dialog>
+<dialog id="ask"><form method="dialog"></form></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body>
+</html>

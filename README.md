@@ -10,7 +10,7 @@ Use your DaVinci Micro Color Panel outside of DaVinci Resolve for any applicatio
 ✅ **Robust USB Handling**: Stable connection with automatic recovery
 ✅ **Ready for Integration**: Framework ready for application development
 
-📊 **Hardware Discovered**: 12 encoders, 52+ buttons, 2 working trackballs (LEFT+CENTER), global illumination
+📊 **Hardware Discovered**: 12 encoders, 52+ buttons, 3 trackballs with rings, global illumination ([corrected protocol notes](lightroom/PROTOCOL.md))
 
 ## 🎯 Project Goals
 
@@ -60,6 +60,7 @@ Use your DaVinci Micro Color Panel outside of DaVinci Resolve for any applicatio
 2. [ ] Implement virtual MIDI controller mode
 3. [ ] Add support for mouse/keyboard simulation
 4. [ ] Create configuration GUI
+5. [x] Lightroom Classic plug-in with its own layout editor
 
 ### Phase 3: Advanced Features
 
@@ -130,6 +131,7 @@ micro-panel/
 │       └── BLENDER_ADDON_INSTALL.md  # Detailed installation guide
 ├── blender_addon/             # 🎮 Ready-to-install Blender addon
 │   └── __init__.py           # Self-contained Blender addon (link this!)
+├── lightroom/                 # 📷 Lightroom Classic plug-in, bridge and layout editor
 ├── udev/
 │   └── 99-davinci-micro-panel.rules  # Linux device permissions
 ├── investigation/             # 🔬 Development & testing tools
@@ -182,6 +184,14 @@ This separation keeps the main project clean while preserving all development hi
 - **12 Encoders**: Tool parameters, brush size, material properties
 - **52+ Buttons**: Mode switching, tool shortcuts, timeline control
 
+### ✅ **Lightroom Classic (Ready!)**
+
+- **Develop controls**: knobs drive the sliders, trackballs and rings drive the color grading wheels
+- **Visual layout editor**: click a control, or touch it on the panel, and choose what it does
+- **Layers**: hold or toggle keys to switch the whole panel to another set of functions
+
+📁 **Installation**: See [`lightroom/README.md`](lightroom/README.md)
+
 ### Current Status
 
 - [x] **Device Framework**: Complete USB protocol with 61+ controls mapped
@@ -192,7 +202,6 @@ This separation keeps the main project clean while preserving all development hi
 
 - [ ] **OBS Studio**: Scene switching, filter control, audio mixing
 - [ ] **Adobe Photoshop**: Brush controls, layer adjustments
-- [ ] **Lightroom**: Photo editing controls
 - [ ] **Fusion 360**: CAD navigation and tool control
 - [ ] **DCS/Flight Sims**: Aircraft systems control
 - [ ] **Custom Applications**: Plugin API for any software
