@@ -70,7 +70,8 @@ local HANDLERS = {
   preset = function( rest )
     LrTasks.startAsyncTask( function() try( 'preset', Actions.applyPreset, rest ) end )
   end,
-  bezel = function( rest ) LrDialogs.showBezel( rest, 0.8 ) end,
+  bezel = function( rest ) LrDialogs.showBezel( rest, #rest > 24 and 3 or 0.8 ) end,
+  panel = function( rest ) state.panel = rest end, -- shown in the Plug-in Manager
   reveal = function( rest ) state.reveal = rest == '1' state.configured = false end,
 }
 
@@ -142,6 +143,7 @@ LrTasks.startAsyncTask( function()
         -- The bridge went away: replace both sockets rather than reconnecting,
         -- so neither side is left half open.
         state.connected, state.dropped, state.greet, module = false, false, false, nil
+        state.panel = nil
         generation = generation + 1
         state.receiver:close()
         state.sender:close()

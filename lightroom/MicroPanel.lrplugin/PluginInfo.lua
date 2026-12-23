@@ -7,9 +7,10 @@ local open = false
 
 local function status()
   if MicroPanel and MicroPanel.connected then
-    return 'Bridge running and connected. It works in the background, without a window.'
+    return 'Bridge: running in the background, without a window.\nPanel: '
+      .. ( MicroPanel.panel or 'waiting for the bridge' )
   end
-  return 'Bridge not running. Click Start bridge.'
+  return 'Bridge: not running. Click Start bridge.\n'
 end
 
 return {
@@ -35,6 +36,7 @@ return {
       f:static_text {
         title = LrView.bind { key = 'status', bind_to_object = props },
         fill_horizontal = 1,
+        height_in_lines = 2,
       },
       f:checkbox {
         title = 'Start the panel bridge with Lightroom',

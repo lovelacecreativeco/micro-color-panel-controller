@@ -151,9 +151,9 @@ class Panel(threading.Thread):
                     self._feature(handles, protocol.HOST_PRESENT)
                 if checked is None or now - checked > BATTERY:
                     checked = now
-                    battery = self._battery(handles)
+                    battery, charging = self._battery(handles)
                     if not ending.is_set():
-                        self._status(True, "Connected", battery=battery)
+                        self._status(True, "Connected", battery, charging)
                 wanted = self.brightness
                 if wanted != level:
                     self._feature(handles, protocol.backlight_report(wanted))
@@ -190,17 +190,20 @@ class Panel(threading.Thread):
 
     @staticmethod
     def _battery(handles):
-        for h in handles:
-            try:
-                r = h.get_feature_report(0x08, 64)
-                if len(r) >= 3 and r[0] == 0x08 and r[2] <= 100:
-                    return r[2]
-            except OSError:
-                pass
-        return None
+        # Over USB on Windows only the exact size works; over Bluetooth 64 is known to.
+        for size in (3, 64):
+            for h in handles:
+                try:
+                    r = h.get_feature_report(0x08, size)
+                    if len(r) >= 3 and r[0] == 0x08 and r[2] <= 100:
+                        return r[2], r[1] != 0
+                except OSError:
+                    pass
+        return None, False
 
-    def _status(self, connected, message, battery=None):
-        key = (connected, message, battery)
+    def _status(self, connected, message, battery=None, charging=False):
+        key = (connected, message, battery, charging)
         if key != self._last_error:
             self._last_error = key
-            self.on_status({"connected": connected, "message": message, "battery": battery})
+            self.on_status({"connected": connected, "message": message,
+                            "battery": battery, "charging": charging})

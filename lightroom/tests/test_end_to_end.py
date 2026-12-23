@@ -230,3 +230,46 @@ def test_other_sites_cannot_drive_the_server(web):
     assert call("GET", "/api/state", None, {"Host": "evil.example:37463"})[0] == 403
     assert call("GET", "/../layout.py")[0] == 404
     assert call("GET", "/")[0] == 200
+
+
+def test_low_battery_is_shown_in_lightroom_once_per_step(rig):
+    app, lr = rig
+
+    def bezels():
+        with lr.lock:
+            return [b for b in lr.fake.bezels.values() if b.startswith("Micro Panel")]
+
+    def panel(level, charging=False):
+        app._panel_status({"connected": True, "message": "Connected", "battery": level,
+                           "charging": charging})
+
+    for level in (70, 20, 19, 18, 10, 9):
+        panel(level)
+    low = "Micro Panel battery low: %d%%"
+    assert until(lambda: bezels() == [low % 20, low % 10])
+    panel(9, charging=True)                                   # charging starts the steps again
+    panel(9)
+    assert until(lambda: bezels()[2:] == [low % 9])
+    assert until(lambda: lr.lua.eval("MicroPanel.panel") == "Connected, battery 9%")
+
+    gone = {"connected": False, "battery": None, "charging": False}
+    app._panel_status({**gone, "message": "Panel connection lost: read error"})
+    app._panel_status({**gone, "message": "Panel not found. Connect it by USB-C or Bluetooth."})
+    assert "battery was at 9%" in app.panel_status["message"]
+    assert until(lambda: bezels()[3:] == ["Micro Panel disconnected: battery was at 9%"])
+
+    panel(80)
+    app._panel_status({**gone, "message": "Panel not found. Connect it by USB-C or Bluetooth."})
+    assert "battery" not in app.panel_status["message"]       # not a battery problem
+
+
+@pytest.mark.parametrize("flag_when_full", [True, False])
+def test_lightroom_says_once_when_the_battery_is_full(rig, flag_when_full):
+    app, lr = rig
+    for level, charging in ((98, True), (99, True), (100, flag_when_full), (100, not flag_when_full)):
+        app._panel_status({"connected": True, "message": "Connected", "battery": level,
+                           "charging": charging})
+    assert until(lambda: lr.lua.eval("MicroPanel.panel") == "Connected, fully charged")
+    with lr.lock:
+        full = [b for b in lr.fake.bezels.values() if "fully charged" in b]
+    assert full == ["Micro Panel fully charged: you can unplug it"]

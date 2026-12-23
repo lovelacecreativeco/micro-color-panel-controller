@@ -43,6 +43,8 @@ aside { border-left: 1px solid #333; padding: 18px 20px; display: flex; flex-dir
 .dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); margin-right: 8px; }
 .dot.on::before { background: var(--live); }
 .dot.bad::before { background: var(--bad); }
+.dot.low::before { background: var(--pick); }
+.dot.low { color: var(--pick); }
 
 #layers { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
 #layers button { border-color: transparent; background: none; color: var(--soft); }

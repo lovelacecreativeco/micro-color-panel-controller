@@ -193,8 +193,9 @@ function drawLayers() {
 }
 function drawStatus() {
   const p = $("#st-panel"), l = $("#st-lr"), lr = S.lightroom;
-  p.className = "dot " + (S.panel.connected ? "on" : "bad");
-  p.textContent = "Panel: " + (S.panel.connected ? "connected" + (S.panel.battery != null ? `, battery ${S.panel.battery}%` : "") : S.panel.message)
+  const { battery, charging } = S.panel, low = battery != null && battery <= 20 && !charging;
+  p.className = "dot " + (!S.panel.connected ? "bad" : low ? "low" : "on");
+  p.textContent = "Panel: " + (S.panel.connected ? "connected" + (battery >= 100 ? ", fully charged" : battery != null ? `, battery ${battery}%${charging ? ", charging" : low ? ". Charge it soon" : ""}` : "") : S.panel.message)
     + (S.paused ? ". Paused while Resolve is in front." : "");
   l.className = "dot " + (lr.connected ? "on" : "bad");
   l.textContent = "Lightroom: " + (!lr.connected ? "not connected. Open Lightroom Classic with the plug-in enabled."

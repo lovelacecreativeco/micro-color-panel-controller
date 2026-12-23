@@ -16,6 +16,7 @@ class FakeHid:
 
     def __init__(self):
         self.present, self.sent, self.opened = True, [], 0
+        self.battery_size = 3
         self.lag = 0          # seconds each message to the panel takes
         self.inbox = [d for way, ep, d in panel_packets() if way == "C" and ep == 0x81 and d]
         fake = self
@@ -46,8 +47,8 @@ class FakeHid:
             def send_feature_report(self, d):
                 return self._out("feature", d)
 
-            def get_feature_report(self, _, __):
-                if self.path == b"one":
+            def get_feature_report(self, _, size):
+                if self.path == b"one" or size != fake.battery_size:
                     raise OSError
                 return [8, 1, 0x63]
 
@@ -78,7 +79,8 @@ def test_stays_off_the_panel_until_wanted_then_replays_everything(panel):
     p.wanted.set()
     assert until(lambda: len(got) == len(events()))
     assert got == events()
-    assert status[-1] == {"connected": True, "message": "Connected", "battery": 99}
+    assert status[-1] == {"connected": True, "message": "Connected", "battery": 99,
+                          "charging": True}
     assert ("feature", protocol.HOST_PRESENT) in fake.sent
     assert until(lambda: ("feature", b"\x03\x50\x50") in fake.sent)
     p.set_leds({4})
@@ -121,3 +123,11 @@ def test_slow_messages_to_the_panel_do_not_hold_up_movement(panel):
         time.sleep(0.01)
     fake.lag = 0
     assert worst < 0.15
+
+
+@pytest.mark.parametrize("size", [3, 64])            # USB accepts only 3, Bluetooth is known to take 64
+def test_battery_is_read_at_either_request_size(panel, size):
+    p, fake, got, status = panel
+    fake.inbox, fake.battery_size = [], size
+    p.wanted.set()
+    assert until(lambda: status and status[-1]["battery"] == 99)

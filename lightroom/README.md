@@ -64,6 +64,9 @@ Layouts and settings are JSON files in `~/.micro-panel-lightroom`, with `bridge.
 
 - **Nothing happens.** Open the editor at http://127.0.0.1:37463. The line at the top shows
   whether the panel and Lightroom are connected, and the last error.
+- **Is it just the battery?** The level is at the top of the editor and in the Plug-in
+  Manager. Lightroom shows a warning at 20, 10 and 5 percent, and says when
+  charging is complete.
 - **The editor does not open.** Click **Start bridge** in the Plug-in Manager.
 - **Movement is jerky over Bluetooth.** Move the panel closer to the computer, or use the
   USB-C cable, which is always the smoothest.

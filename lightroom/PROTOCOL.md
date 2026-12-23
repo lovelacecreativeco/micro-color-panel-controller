@@ -12,7 +12,7 @@ PID `da0f`, HID on interface 2. Integers are little endian.
 | `02` | out | 8 bytes, Resolve sends zeros once at connect. Purpose unknown |
 | `03` | feature | key brightness, sent twice: `03 64 64` |
 | `0a` | feature | `0a 01` at connect and again after 30 s |
-| `08` | feature, read | charging flag, battery percent |
+| `08` | feature, read | charging flag, battery percent. Over USB on Windows, ask for exactly 3 bytes including the id |
 | `01` | feature, read | 7 bytes, looks like a serial or version |
 
 Button bits 0-11 are the knob pushes, 12-51 the keys, in the order of `BUTTONS` in

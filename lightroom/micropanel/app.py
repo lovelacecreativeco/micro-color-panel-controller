@@ -41,10 +41,17 @@ class Hub:
                     pass  # a stalled page; it reloads full state when it reconnects
 
 
+LOW_BATTERY = (5, 10, 20)       # warn in Lightroom on reaching each of these
+
+
 class App:
     def __init__(self, root=None, ports=(PORT_IN, PORT_OUT), use_panel=True):
         self.store = Store(root)
-        self.panel_status = {"connected": False, "message": "Starting", "battery": None}
+        self.panel_status = {"connected": False, "message": "Starting", "battery": None,
+                             "charging": False}
+        self._last_battery = None    # last level seen while running on battery
+        self._charging = False       # was seen charging below 100%
+        self._warned = 101           # lowest warning already shown in Lightroom
         self.lightroom = {"connected": False, "version": "", "module": "", "error": ""}
         self.values = {}
         self.paused = False
@@ -121,9 +128,46 @@ class App:
                 self._input[event.control] = (x + event.dx, y + event.dy)
 
     def _panel_status(self, status):
+        level = status["battery"]
+        if status["connected"]:
+            if level is not None:
+                self._last_battery = None if status["charging"] else level
+        elif status["message"].startswith("Released"):
+            self._last_battery = None
+        elif self._last_battery is not None and self._last_battery <= LOW_BATTERY[-1]:
+            # An empty battery looks just like a broken panel, so say which it probably is.
+            status = {**status, "message": "Panel not found. Its battery was at %d%% when last "
+                                           "seen, so try charging it." % self._last_battery}
+        if status == self.panel_status:
+            return
+        dropped = self.panel_status["connected"] and not status["connected"]
         self.panel_status = status
-        log.info("panel: %s", status["message"])
+        log.info("panel: %s%s", status["message"], "" if level is None else ", battery %d%%%s" % (
+            level, " charging" if status["charging"] else ""))
         self.hub.send("panel", status)
+        self._tell_lightroom()
+        if dropped and "charging it" in status["message"]:
+            self.link.command("bezel Micro Panel disconnected: battery was at %d%%" % self._last_battery)
+
+    def _tell_lightroom(self):
+        """Panel state for the Plug-in Manager, and one warning per low-battery step."""
+        s, level = self.panel_status, self.panel_status["battery"]
+        text = s["message"]
+        if s["connected"] and level is not None:
+            text = "Connected, " + ("fully charged" if level >= 100 else "battery %d%%%s" % (
+                level, ", charging" if s["charging"] else ""))
+        self.link.command("panel " + text)
+        if level is None or not self.lightroom["connected"]:
+            return
+        if level >= 100 and self._charging:
+            self.link.command("bezel Micro Panel fully charged: you can unplug it")
+        self._charging = s["charging"] and level < 100
+        step = next((n for n in LOW_BATTERY if level <= n), 101)
+        if s["charging"] or step == 101:
+            self._warned = 101
+        elif step < self._warned:
+            self._warned = step
+            self.link.command("bezel Micro Panel battery low: %d%%" % level)
 
     def _lr_status(self, connected, info):
         self.lightroom = {"connected": connected, "version": info, "module": "", "error": ""}
@@ -131,6 +175,7 @@ class App:
         self._wanted()
         if connected:
             self.link.command("reveal %d" % self.store.settings["reveal_panels"])
+            self._tell_lightroom()
         self.hub.send("lightroom", self.lightroom)
 
     def _lr_message(self, verb, rest):

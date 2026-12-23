@@ -103,7 +103,9 @@ def test_plugin_manager_status_follows_the_connection():
       assert( #info.sectionsForTopOfDialog( view, props ) == 1 )
       FAKE.step( 1 ) assert( props.status:find 'not running' )
       MicroPanel = { connected = true }
-      FAKE.step( 2 ) assert( props.status:find 'connected' )
-      info.endDialog() FAKE.step( 3 )
+      FAKE.step( 2 ) assert( props.status:find 'waiting' )
+      MicroPanel.panel = 'Connected, battery 18%'
+      FAKE.step( 3 ) assert( props.status:find( 'battery 18%', 1, true ) )
+      info.endDialog() FAKE.step( 4 )
       assert( #FAKE.errors == 0 )
     """)
