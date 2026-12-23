@@ -18,6 +18,11 @@ PID `da0f`, HID on interface 2. Integers are little endian.
 Button bits 0-11 are the knob pushes, 12-51 the keys, in the order of `BUTTONS` in
 `micropanel/protocol.py`.
 
+## Bluetooth
+
+Same product id. Trackball movement (`05`), battery (`08`) and `0a 01` work as over USB. Each
+feature report took 30-210 ms on one Windows 11 PC, so never send them from the thread that reads.
+
 ## Differences from the earlier notes in this repository
 
 - **All three trackballs and rings report over USB.** The notes call the right trackball and
@@ -29,4 +34,4 @@ Button bits 0-11 are the knob pushes, 12-51 the keys, in the order of `BUTTONS` 
 
 ## Not known yet
 
-Counts per revolution, the other LED bits, and whether Bluetooth uses the same reports.
+Counts per revolution and the other LED bits.

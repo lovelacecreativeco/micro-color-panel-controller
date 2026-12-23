@@ -5,6 +5,7 @@ working. (PyUSB, used elsewhere in this repo, would need a WinUSB driver swap.)
 """
 
 import logging
+import sys
 import threading
 import time
 
@@ -13,6 +14,7 @@ from . import protocol
 log = logging.getLogger("micropanel.device")
 
 KEEPALIVE = 10.0
+BATTERY = 60.0
 RETRY = 2.0
 
 
@@ -37,18 +39,20 @@ class Panel(threading.Thread):
         self.brightness = brightness
         self.wanted = threading.Event()   # set = hold the panel, clear = release it
         self._leds = frozenset()
-        self._dirty = True
+        self._poke = threading.Event()    # something to send
         self._stopping = threading.Event()
         self._last_error = None
 
-    # Called from other threads; the device itself is only touched in run().
+    # Called from other threads; they only leave a note for _control().
     def set_leds(self, bits):
         bits = frozenset(bits)
         if bits != self._leds:
-            self._leds, self._dirty = bits, True
+            self._leds = bits
+            self._poke.set()
 
     def set_brightness(self, level):
-        self.brightness, self._dirty = level, True
+        self.brightness = level
+        self._poke.set()
 
     def stop(self):
         self._stopping.set()
@@ -92,27 +96,19 @@ class Panel(threading.Thread):
         return handles
 
     def _session(self, handles):
+        """Reads the panel, and nothing else: over Bluetooth every message to it takes
+        30-200 ms or more, so _control sends those from a thread with its own handles."""
         decoder = protocol.Decoder()
+        # macOS opens a HID device once per process, so there the handles are shared.
+        own = [] if sys.platform == "darwin" else self._open()
+        ending, failed = threading.Event(), []
+        control = threading.Thread(target=self._control, name="panel-control", daemon=True,
+                                   args=(own or handles, ending, failed))
+        control.start()
         try:
-            self._feature(handles, protocol.backlight_report(0))
-            self._write(handles, protocol.led_report(()), required=False)
-            self._write(handles, protocol.CLEAR_OUT_02, required=False)
-            self._feature(handles, protocol.HOST_PRESENT)
-            self._dirty = True
-            self._status(True, "Connected", battery=self._battery(handles))
-            log.info("panel connected")
-            beat = time.monotonic()
             while self.wanted.is_set() and not self._stopping.is_set():
-                now = time.monotonic()
-                if now - beat > KEEPALIVE:
-                    beat = now
-                    self._feature(handles, protocol.HOST_PRESENT)
-                    self._dirty = True
-                    self._status(True, "Connected", battery=self._battery(handles))
-                if self._dirty:
-                    self._dirty = False
-                    self._feature(handles, protocol.backlight_report(self.brightness))
-                    self._write(handles, protocol.led_report(self._leds), required=False)
+                if failed:
+                    raise failed[0]
                 got = False
                 for h in handles:
                     data = h.read(128)
@@ -123,11 +119,54 @@ class Panel(threading.Thread):
                         data = h.read(128)
                 if not got:
                     time.sleep(0.004)
-            self._write(handles, protocol.led_report(()), required=False)
-            self._feature(handles, protocol.backlight_report(0))
         finally:
             for event in decoder.release_all():
                 self.on_event(event)
+            ending.set()
+            self._poke.set()
+            control.join()
+            for h in own:
+                h.close()
+
+    def _control(self, handles, ending, failed):
+        try:
+            self._feature(handles, protocol.HOST_PRESENT)
+        except OSError as e:
+            failed.append(e)
+            return
+        log.info("panel connected")
+        self._write(handles, protocol.CLEAR_OUT_02, required=False)
+        leds = level = None
+        beat = time.monotonic()
+        checked = None
+        while not ending.is_set():
+            self._poke.clear()
+            try:
+                if self._leds != leds:
+                    leds = self._leds
+                    self._write(handles, protocol.led_report(leds), required=False)
+                now = time.monotonic()
+                if now - beat > KEEPALIVE:
+                    beat = now
+                    self._feature(handles, protocol.HOST_PRESENT)
+                if checked is None or now - checked > BATTERY:
+                    checked = now
+                    battery = self._battery(handles)
+                    if not ending.is_set():
+                        self._status(True, "Connected", battery=battery)
+                wanted = self.brightness
+                if wanted != level:
+                    self._feature(handles, protocol.backlight_report(wanted))
+                    level = wanted            # only once it got through
+            except OSError as e:
+                # A lost panel shows up as a read error; one failed message does not matter.
+                log.warning("%s", e)
+            self._poke.wait(min(1.0, KEEPALIVE / 2))
+        try:
+            self._write(handles, protocol.led_report(()), required=False)
+            self._feature(handles, protocol.backlight_report(0))
+        except OSError:
+            pass
 
     # Windows splits a HID device into one path per top-level collection and only
     # one of them accepts a given report, so try each.

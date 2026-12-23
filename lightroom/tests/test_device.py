@@ -1,6 +1,7 @@
 """Panel driver against a simulated HID device that replays the capture."""
 
 import sys
+import time
 import types
 
 import pytest
@@ -15,6 +16,7 @@ class FakeHid:
 
     def __init__(self):
         self.present, self.sent, self.opened = True, [], 0
+        self.lag = 0          # seconds each message to the panel takes
         self.inbox = [d for way, ep, d in panel_packets() if way == "C" and ep == 0x81 and d]
         fake = self
 
@@ -34,6 +36,7 @@ class FakeHid:
             def _out(self, kind, data):
                 if self.path == b"one":
                     return -1
+                time.sleep(fake.lag)
                 fake.sent.append((kind, bytes(data)))
                 return len(data)
 
@@ -97,3 +100,24 @@ def test_unplugging_releases_held_keys_and_reconnects(panel):
     assert until(lambda: "not found" in status[-1]["message"])
     fake.present = True
     assert until(lambda: status[-1]["connected"])
+
+
+def test_slow_messages_to_the_panel_do_not_hold_up_movement(panel):
+    """Over Bluetooth each one takes 30-200 ms, sometimes far longer."""
+    p, fake, got, status = panel
+    fake.inbox = []
+    p.wanted.set()
+    assert until(lambda: status and status[-1]["connected"] and status[-1]["battery"])
+    fake.lag = 0.3
+    move = bytes([6]) + (360).to_bytes(4, "little") + bytes(60)
+    worst = 0
+    for i in range(60):
+        if i % 20 == 0:
+            p.set_leds({4} if i % 40 else set())
+        n, t = len(got), time.monotonic()
+        fake.inbox.append(move)
+        assert until(lambda: len(got) > n)
+        worst = max(worst, time.monotonic() - t)
+        time.sleep(0.01)
+    fake.lag = 0
+    assert worst < 0.15

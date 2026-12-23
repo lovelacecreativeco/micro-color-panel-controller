@@ -14,8 +14,8 @@ the plug-in applies the changes through `LrDevelopController`, `LrSelection` and
 
 ## Status
 
-Used with the real panel over USB in Lightroom Classic 16.1 on Windows 11. Not tried yet:
-Bluetooth, macOS, and every mask command.
+Used with the real panel over USB and Bluetooth in Lightroom Classic 16.1 on Windows 11. Not
+tried yet: macOS, and every mask command.
 
 ## Install
 
@@ -65,6 +65,8 @@ Layouts and settings are JSON files in `~/.micro-panel-lightroom`, with `bridge.
 - **Nothing happens.** Open the editor at http://127.0.0.1:37463. The line at the top shows
   whether the panel and Lightroom are connected, and the last error.
 - **The editor does not open.** Click **Start bridge** in the Plug-in Manager.
+- **Movement is jerky over Bluetooth.** Move the panel closer to the computer, or use the
+  USB-C cable, which is always the smoothest.
 - **Lightroom stays disconnected.** Restart Lightroom.
 - **After updating these files**, restart Lightroom, and stop the bridge from **Settings** first.
 
