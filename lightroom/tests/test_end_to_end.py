@@ -6,7 +6,7 @@ import threading
 import time
 
 import pytest
-from conftest import until
+from conftest import ROOT, until
 
 from micropanel import catalog, engine
 from micropanel.protocol import Key, Roll, Turn
@@ -273,3 +273,37 @@ def test_lightroom_says_once_when_the_battery_is_full(rig, flag_when_full):
     with lr.lock:
         full = [b for b in lr.fake.bezels.values() if "fully charged" in b]
     assert full == ["Micro Panel fully charged: you can unplug it"]
+
+
+def test_stop_command_in_lightroom_stops_the_bridge(rig):
+    app, lr = rig
+    server = serve(app, 0)
+    port = server.server_address[1]
+    running = threading.Thread(target=server.serve_forever)
+    running.start()
+
+    def post(url, body, headers, method, timeout):
+        c = http.client.HTTPConnection("127.0.0.1", port, timeout=timeout)
+        try:
+            c.request(method, url[len("http://127.0.0.1:37463"):], body,
+                      {h.field: h.value for h in headers.values()})
+            r = c.getresponse()
+            return r.read().decode(), lr.lua.table(status=r.status)
+        except OSError:
+            return None, None
+
+    def stop():
+        with lr.lock:
+            lr.lua.globals().PY_POST = post
+            lr.lua.execute((lr_plugin / "StopBridge.lua").read_text("utf-8"))
+
+    lr_plugin = ROOT / "MicroPanel.lrplugin"
+    stop()
+    running.join(5)
+    server.server_close()
+    assert not running.is_alive()
+    assert until(lambda: "Panel bridge stopped" in list(lr.fake.bezels.values()))
+    app.stop()
+    assert until(lambda: not lr.lua.eval("MicroPanel.connected"))
+    stop()
+    assert until(lambda: list(lr.fake.messages.values()) == ["The panel bridge is not running."])

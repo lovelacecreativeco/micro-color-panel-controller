@@ -25,12 +25,13 @@ Needs Lightroom Classic 11 or newer and Python 3.9 or newer.
    folder. Leave it here: the plug-in starts `start-bridge.cmd` next to it.
 2. The bridge starts with Lightroom. The first start takes a few seconds and needs internet
    access to install `hidapi` into a private `.venv`. It has no window; the Plug-in Manager
-   shows whether it is running and has a **Start bridge** button.
+   shows whether it is running and has **Start bridge** and **Stop bridge** buttons.
 3. Open the editor from **File > Plug-in Extras > Edit panel layout**.
 
 The panel keeps its normal driver, so Resolve still works. While Resolve is the front
 window the bridge ignores the panel, and it lets go of the panel when Lightroom and the
-editor are closed. To quit the bridge itself, use **Settings > Stop the bridge**.
+editor are closed. To quit the bridge itself, use
+**File > Plug-in Extras > Stop panel bridge**; it stays off until you start it or restart Lightroom.
 
 ## First time with the panel
 
@@ -71,7 +72,7 @@ Layouts and settings are JSON files in `~/.micro-panel-lightroom`, with `bridge.
 - **Movement is jerky over Bluetooth.** Move the panel closer to the computer, or use the
   USB-C cable, which is always the smoothest.
 - **Lightroom stays disconnected.** Restart Lightroom.
-- **After updating these files**, restart Lightroom, and stop the bridge from **Settings** first.
+- **After updating these files**, restart Lightroom, and choose **Stop panel bridge** first.
 
 ## Limits
 

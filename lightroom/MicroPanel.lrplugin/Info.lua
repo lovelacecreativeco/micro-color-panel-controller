@@ -12,6 +12,7 @@ return {
   LrExportMenuItems = {
     { title = 'Edit panel &layout...', file = 'OpenEditor.lua' },
     { title = '&Start panel bridge', file = 'StartBridge.lua' },
+    { title = 'S&top panel bridge', file = 'StopBridge.lua' },
   },
   VERSION = { major = 0, minor = 1, revision = 0 },
 }

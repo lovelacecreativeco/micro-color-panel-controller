@@ -48,6 +48,10 @@ return {
           action = function() LrTasks.startAsyncTask( function() Bridge.start( false ) end ) end,
         },
         f:push_button {
+          title = 'Stop bridge',
+          action = function() LrTasks.startAsyncTask( Bridge.stop ) end,
+        },
+        f:push_button {
           title = 'Edit panel layout...',
           action = function() LrTasks.startAsyncTask( Bridge.openEditor ) end,
         },

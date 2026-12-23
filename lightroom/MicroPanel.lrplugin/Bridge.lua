@@ -1,4 +1,4 @@
--- Starting the bridge program and opening its editor page.
+-- Starting and stopping the bridge program, and opening its editor page.
 local LrDialogs = import 'LrDialogs'
 local LrFileUtils = import 'LrFileUtils'
 local LrHttp = import 'LrHttp'
@@ -20,6 +20,25 @@ function Bridge.start( quiet )
   end
   LrShell.openFilesInApp( { script }, WIN_ENV and 'explorer.exe' or '/usr/bin/open' )
   return true
+end
+
+-- Must run in a task. The bridge stays off until it is started again or Lightroom restarts.
+function Bridge.stop()
+  local _, info = LrHttp.post( Bridge.URL .. 'api/quit', '{}', {
+    { field = 'Content-Type', value = 'application/json' },
+    { field = 'X-Micro-Panel', value = '1' },
+  }, 'POST', 5 )
+  if type( info ) == 'table' and info.status == 200 then
+    LrDialogs.showBezel( 'Panel bridge stopped', 2 )
+    return true
+  end
+  if MicroPanel and MicroPanel.connected then
+    LrDialogs.message( 'The panel bridge did not stop',
+      'Try Settings > Stop the bridge in the layout editor.', 'warning' )
+  else
+    LrDialogs.message( 'The panel bridge is not running.' )
+  end
+  return false
 end
 
 function Bridge.openEditor()

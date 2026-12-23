@@ -66,6 +66,7 @@ local function recorder( prefix, extra )
   return setmetatable( extra or {}, { __index = function( _, n ) return function( ... ) log( prefix .. n, ... ) end end } )
 end
 
+FAKE.messages = {}
 local photo = FAKE.photo
 photo.settings = { Exposure = 1, CropTop = 0.2, MaskGroupBasedCorrections = {}, EnableSplitToning = true }
 function photo:getDevelopSettings() return self.settings end
@@ -94,13 +95,13 @@ local modules = {
   } ),
   LrSelection = recorder( 'sel.' ),
   LrUndo = recorder( 'undo.', { canUndo = function() return true end, canRedo = function() return true end } ),
-  LrDialogs = { showBezel = function( m ) FAKE.bezels[ #FAKE.bezels + 1 ] = m end, message = function() end },
+  LrDialogs = { showBezel = function( m ) FAKE.bezels[ #FAKE.bezels + 1 ] = m end, message = function( m ) FAKE.messages[ #FAKE.messages + 1 ] = m end },
   LrDate = { currentTime = function() return 0 end, timeToUserFormat = function() return 'now' end },
   LrFunctionContext = { callWithContext = function( _, f, ... ) return f( {}, ... ) end },
   LrPrefs = { prefsForPlugin = function() return { autoStart = false } end },
   LrLogger = function() return { enable = function() end, warn = function( _, m ) FAKE.errors[ #FAKE.errors + 1 ] = m end } end,
   LrSocket = { bind = function( params ) return PY_BIND( params ) end },
-  LrFileUtils = {}, LrHttp = {}, LrPathUtils = {}, LrShell = {}, LrView = {},
+  LrFileUtils = {}, LrHttp = { post = function( ... ) return PY_POST( ... ) end }, LrPathUtils = {}, LrShell = {}, LrView = {},
 }
 function import( name ) return assert( modules[ name ], 'no fake for ' .. name ) end
 _PLUGIN = { path = PLUGIN_PATH }
